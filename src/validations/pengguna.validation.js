@@ -1,0 +1,33 @@
+const { body } = require('express-validator');
+
+const ROLES = ['Admin', 'Petugas'];
+
+const dasar = [
+  body('nama')
+    .trim()
+    .notEmpty().withMessage('Nama wajib diisi.').bail()
+    .isLength({ max: 100 }).withMessage('Nama maksimal 100 karakter.'),
+  body('username')
+    .trim()
+    .notEmpty().withMessage('Akun wajib diisi.').bail()
+    .isLength({ max: 50 }).withMessage('Akun maksimal 50 karakter.'),
+  body('role')
+    .notEmpty().withMessage('Role wajib diisi.').bail()
+    .isIn(ROLES).withMessage('Role tidak valid.'),
+];
+
+const create = [
+  ...dasar,
+  body('password')
+    .notEmpty().withMessage('Kata sandi wajib diisi.').bail()
+    .isLength({ min: 8 }).withMessage('Kata sandi minimal 8 karakter.'),
+];
+
+const update = [
+  ...dasar,
+  body('password')
+    .optional({ values: 'falsy' })
+    .isLength({ min: 8 }).withMessage('Kata sandi minimal 8 karakter.'),
+];
+
+module.exports = { create, update };
