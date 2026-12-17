@@ -1,7 +1,7 @@
 const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database');
 
-const Pengguna = require('./dataPengguna.model')(sequelize, DataTypes);
+const Pengguna = require('./pengguna.model')(sequelize, DataTypes);
 const { GolonganDarah, LokasiPenyimpanan, SumberDarah } = require('./dataPendukung.model')(sequelize, DataTypes);
 const KantongDarah = require('./kantongDarah.model')(sequelize, DataTypes);
 
