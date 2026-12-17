@@ -1,21 +1,26 @@
-const Joi = require('joi');
-const { pesan } = require('./messages');
+const { body } = require('express-validator');
 
-const MIN_PASSWORD = 8;
+const register = [
+  body('nama')
+    .trim()
+    .notEmpty().withMessage('Nama wajib diisi.').bail()
+    .isLength({ max: 100 }).withMessage('Nama maksimal 100 karakter.'),
+  body('username')
+    .trim()
+    .notEmpty().withMessage('Akun wajib diisi.').bail()
+    .isLength({ max: 50 }).withMessage('Akun maksimal 50 karakter.'),
+  body('password')
+    .notEmpty().withMessage('Kata sandi wajib diisi.').bail()
+    .isLength({ min: 8 }).withMessage('Kata sandi minimal 8 karakter.'),
+  body('konfirmasi_password')
+    .notEmpty().withMessage('Konfirmasi kata sandi wajib diisi.').bail()
+    .custom((value, { req }) => value === req.body.password)
+    .withMessage('Konfirmasi kata sandi tidak sama.'),
+];
 
-const register = Joi.object({
-  nama: Joi.string().trim().max(100).required().messages(pesan('Nama')),
-  username: Joi.string().trim().max(50).required().messages(pesan('Akun')),
-  password: Joi.string().min(MIN_PASSWORD).required().messages(pesan('Kata sandi')),
-  konfirmasi_password: Joi.string()
-    .valid(Joi.ref('password'))
-    .required()
-    .messages({ ...pesan('Konfirmasi kata sandi'), 'any.only': 'Konfirmasi kata sandi tidak sama.' }),
-});
-
-const login = Joi.object({
-  username: Joi.string().trim().required().messages(pesan('Akun')),
-  password: Joi.string().required().messages(pesan('Kata sandi')),
-});
+const login = [
+  body('username').trim().notEmpty().withMessage('Akun wajib diisi.'),
+  body('password').notEmpty().withMessage('Kata sandi wajib diisi.'),
+];
 
 module.exports = { register, login };
