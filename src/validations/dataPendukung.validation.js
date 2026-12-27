@@ -4,7 +4,9 @@ const golongan = [
   body('nama')
     .trim()
     .notEmpty().withMessage('Nama golongan wajib diisi.').bail()
-    .isLength({ max: 5 }).withMessage('Nama golongan maksimal 5 karakter.'),
+    .customSanitizer((v) => String(v).toUpperCase())
+    .isIn(['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'])
+    .withMessage('Golongan darah harus A+, A-, B+, B-, AB+, AB-, O+, atau O-.'),
 ];
 
 const lokasi = [
@@ -24,6 +26,7 @@ const sumber = [
   body('kontak')
     .trim()
     .notEmpty().withMessage('Kontak wajib diisi.').bail()
+    .matches(/^[0-9]+$/).withMessage('Kontak hanya boleh berisi angka.').bail()
     .isLength({ max: 30 }).withMessage('Kontak maksimal 30 karakter.'),
 ];
 
