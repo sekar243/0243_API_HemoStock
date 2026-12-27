@@ -19,3 +19,8 @@ Berikut perkembangan pengerjaan HemoStock per minggu, sesuai riwayat commit yang
 - **Routing API v1** (`2511851`, `8a34449`, `9b32bb6`, `c230a04`, `7c06b16`, `4affdb9`): Membuat `routes/v1/index.js` yang memasang `/auth`, `/dashboard`, `/kantong`, `/golongan`, `/lokasi`, `/sumber`, dan `/pengguna`, lengkap dengan `authenticate` dan `requireRole` pada tiap rute.
 - **Server Express & Health Check** (`af4909e`, `5a65feb`): Menyusun `src/index.js` dengan `helmet`, `cors`, `express.json`, endpoint `/health` yang memeriksa koneksi database, pemasangan rute `/api/v1`, dan `connectDB` sebelum server dijalankan.
 - **Pembaruan Dependensi** (`1d2210c`, `048a28c`): Memperbarui `package-lock.json`, menambahkan `express-validator`, dan menghapus `Joi`.
+
+### 📅 Minggu 15 (27 Desember 2026)
+
+- **Validasi Golongan Darah & Kontak Sumber** (`a09dd3b`): Memperbarui `src/validations/dataPendukung.validation.js`. Nama golongan darah kini hanya boleh salah satu dari `A+`, `A-`, `B+`, `B-`, `AB+`, `AB-`, `O+`, atau `O-` (huruf kecil otomatis diubah menjadi huruf besar), dan kolom kontak sumber darah hanya boleh berisi angka 0-9 dengan panjang maksimal 30 karakter. Pesan galat ditulis sesuai SRS.
+- **Validasi Status & Tanggal Kedaluwarsa Kantong** (`cca5cc1`): Menambahkan aturan pada fungsi `update` di `src/services/kantong.service.js`. Kantong berstatus *Kedaluwarsa* atau *Tidak Tersedia* tidak dapat diubah kembali menjadi *Tersedia*, dan kantong yang tanggalnya sudah lewat tidak dapat diberi tanggal kedaluwarsa yang belum lewat. Pelanggaran aturan dibalas `422` beserta pesan pada kolom terkait.
