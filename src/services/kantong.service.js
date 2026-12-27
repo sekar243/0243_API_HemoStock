@@ -94,6 +94,19 @@ async function create(body, userId) {
 async function update(id, body) {
   const row = await findOrFail(id);
   await assertValid(body, id);
+
+  const statusAwal = row.tanggal_kedaluwarsa < today() ? 'Kedaluwarsa' : row.status;
+  if (statusAwal !== 'Tersedia') {
+    const errors = {};
+    if (body.status === 'Tersedia') {
+      errors.status = 'Kantong yang sudah Kedaluwarsa atau Tidak Tersedia tidak dapat diubah menjadi Tersedia.';
+    }
+    if (row.tanggal_kedaluwarsa < today() && body.tanggal_kedaluwarsa >= today()) {
+      errors.tanggal_kedaluwarsa = 'Kantong yang sudah kedaluwarsa tidak dapat diberi tanggal yang belum lewat.';
+    }
+    if (Object.keys(errors).length > 0) throw new ApiError(422, MSG.validasi, errors);
+  }
+
   await row.update(toValues(body));
   return get(id);
 }
