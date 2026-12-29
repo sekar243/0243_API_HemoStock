@@ -13,7 +13,7 @@ const register = [
     .isLength({ max: 50 }).withMessage('Akun maksimal 50 karakter.'),
   body('password')
     .notEmpty().withMessage('Kata sandi wajib diisi.').bail()
-    .isLength({ min: 8 }).withMessage('Kata sandi minimal 8 karakter.').bail(),
+    .isLength({ min: 8 }).withMessage('Kata sandi minimal 8 karakter.'),
   body('konfirmasi_password')
     .notEmpty().withMessage('Konfirmasi kata sandi wajib diisi.').bail()
     .custom((value, { req }) => value === req.body.password)
