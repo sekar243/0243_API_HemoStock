@@ -11,7 +11,8 @@ const dasar = [
     .custom((v) => /\p{L}/u.test(v)).withMessage('Nama harus mengandung minimal satu huruf.'),
   body('username')
     .trim()
-    .notEmpty().withMessage('Akun wajib diisi.'),
+    .notEmpty().withMessage('Akun wajib diisi.').bail()
+    .isLength({ max: 50 }).withMessage('Akun maksimal 50 karakter.'),
   body('role')
     .notEmpty().withMessage('Role wajib diisi.').bail()
     .isIn(ROLES).withMessage('Role tidak valid.'),
