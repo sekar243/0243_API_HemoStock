@@ -24,3 +24,9 @@ Berikut perkembangan pengerjaan HemoStock per minggu, sesuai riwayat commit yang
 
 - **Validasi Golongan Darah & Kontak Sumber** (`a09dd3b`): Memperbarui `src/validations/dataPendukung.validation.js`. Nama golongan darah kini hanya boleh salah satu dari `A+`, `A-`, `B+`, `B-`, `AB+`, `AB-`, `O+`, atau `O-` (huruf kecil otomatis diubah menjadi huruf besar), dan kolom kontak sumber darah hanya boleh berisi angka 0-9 dengan panjang maksimal 30 karakter. Pesan galat ditulis sesuai SRS.
 - **Validasi Status & Tanggal Kedaluwarsa Kantong** (`cca5cc1`): Menambahkan aturan pada fungsi `update` di `src/services/kantong.service.js`. Kantong berstatus *Kedaluwarsa* atau *Tidak Tersedia* tidak dapat diubah kembali menjadi *Tersedia*, dan kantong yang tanggalnya sudah lewat tidak dapat diberi tanggal kedaluwarsa yang belum lewat. Pelanggaran aturan dibalas `422` beserta pesan pada kolom terkait.
+
+### 📅 Minggu 16 (29 Desember 2026)
+
+- **Validasi Nama, Akun, dan Kata Sandi pada Registrasi** (`dad2ac1`): Memperbarui `src/validations/auth.validation.js`. Nama kini minimal 3 karakter, maksimal 100 karakter, dan harus mengandung minimal satu huruf (angka masih boleh, tetapi nama tidak boleh hanya berisi simbol atau angka). Akun minimal 4 karakter, maksimal 50 karakter, tidak boleh mengandung spasi, dan harus mengandung minimal satu huruf. Kata sandi tetap minimal 8 karakter dan kini harus berisi huruf serta angka. Pesan galat ditulis langsung pada tiap aturan.
+- **Validasi Nama dan Akun pada Kelola Pengguna** (`c04a3f8`): Menerapkan aturan nama dan akun yang sama pada `src/validations/pengguna.validation.js` sehingga penambahan dan perubahan akun oleh Admin mengikuti aturan yang sama dengan registrasi.
+- **Validasi Nama Lokasi, Nama Sumber, dan Alamat** (`208bbdf`): Memperbarui `src/validations/dataPendukung.validation.js` agar nama lokasi penyimpanan, nama sumber darah, dan alamat sumber tidak boleh hanya berisi angka (harus memuat minimal satu huruf).
