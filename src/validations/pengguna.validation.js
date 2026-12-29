@@ -6,7 +6,6 @@ const dasar = [
   body('nama')
     .trim()
     .notEmpty().withMessage('Nama wajib diisi.').bail()
-        .isLength({ min: 3 }).withMessage('Nama minimal 3 karakter.').bail()
     .isLength({ max: 100 }).withMessage('Nama maksimal 100 karakter.').bail()
     .custom((v) => /\p{L}/u.test(v)).withMessage('Nama harus mengandung minimal satu huruf.'),
   body('username')
