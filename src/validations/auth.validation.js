@@ -16,8 +16,7 @@ const register = [
     .matches(/[A-Za-z]/).withMessage('Akun harus mengandung minimal satu huruf.'),
   body('password')
     .notEmpty().withMessage('Kata sandi wajib diisi.').bail()
-    .isLength({ min: 8 }).withMessage('Kata sandi minimal 8 karakter.').bail()
-    .custom((v) => /[A-Za-z]/.test(v) && /[0-9]/.test(v)).withMessage('Kata sandi harus berisi huruf dan angka.'),
+    .isLength({ min: 8 }).withMessage('Kata sandi minimal 8 karakter.').bail(),
   body('konfirmasi_password')
     .notEmpty().withMessage('Konfirmasi kata sandi wajib diisi.').bail()
     .custom((value, { req }) => value === req.body.password)
