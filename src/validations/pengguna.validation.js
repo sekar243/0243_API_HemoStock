@@ -6,11 +6,16 @@ const dasar = [
   body('nama')
     .trim()
     .notEmpty().withMessage('Nama wajib diisi.').bail()
-    .isLength({ max: 100 }).withMessage('Nama maksimal 100 karakter.'),
+        .isLength({ min: 3 }).withMessage('Nama minimal 3 karakter.').bail()
+    .isLength({ max: 100 }).withMessage('Nama maksimal 100 karakter.').bail()
+    .custom((v) => /\p{L}/u.test(v)).withMessage('Nama harus mengandung minimal satu huruf.'),
   body('username')
     .trim()
     .notEmpty().withMessage('Akun wajib diisi.').bail()
-    .isLength({ max: 50 }).withMessage('Akun maksimal 50 karakter.'),
+    .isLength({ max: 50 }).withMessage('Akun maksimal 50 karakter.').bail()
+    .isLength({ min: 4 }).withMessage('Akun minimal 4 karakter.').bail()
+    .matches(/^\S+$/).withMessage('Akun tidak boleh mengandung spasi.').bail()
+    .matches(/[A-Za-z]/).withMessage('Akun harus mengandung minimal satu huruf.'),
   body('role')
     .notEmpty().withMessage('Role wajib diisi.').bail()
     .isIn(ROLES).withMessage('Role tidak valid.'),
