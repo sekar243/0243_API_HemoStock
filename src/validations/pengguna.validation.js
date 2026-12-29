@@ -11,11 +11,7 @@ const dasar = [
     .custom((v) => /\p{L}/u.test(v)).withMessage('Nama harus mengandung minimal satu huruf.'),
   body('username')
     .trim()
-    .notEmpty().withMessage('Akun wajib diisi.').bail()
-    .isLength({ max: 50 }).withMessage('Akun maksimal 50 karakter.').bail()
-    .isLength({ min: 4 }).withMessage('Akun minimal 4 karakter.').bail()
-    .matches(/^\S+$/).withMessage('Akun tidak boleh mengandung spasi.').bail()
-    .matches(/[A-Za-z]/).withMessage('Akun harus mengandung minimal satu huruf.'),
+    .notEmpty().withMessage('Akun wajib diisi.'),
   body('role')
     .notEmpty().withMessage('Role wajib diisi.').bail()
     .isIn(ROLES).withMessage('Role tidak valid.'),
